@@ -19,19 +19,23 @@
         <maven.compiler.release>27</maven.compiler.release>
 
         <spring.version>7.0.10</spring.version>
+        <spring-orm.version>7.0.10</spring-orm.version>
         <servlet.version>6.1.0</servlet.version>
         <jstl.version>3.0.2</jstl.version>
         <glassfish.version>3.0.1</glassfish.version>
+        <postgres.version>42.7.14</postgres.version>
+        <hibernate.version>7.4.16.Final</hibernate.version>
+        <persistence-api.version>3.2.0</persistence-api.version>
     </properties>
 
     <dependencies>
+        <!-- WEB -->
         <!-- Spring MVC -->
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-webmvc</artifactId>
             <version>${spring.version}</version>
         </dependency>
-
         <!-- Jakarta Servlet API -->
         <dependency>
             <groupId>jakarta.servlet</groupId>
@@ -39,7 +43,6 @@
             <version>${servlet.version}</version>
             <scope>provided</scope>
         </dependency>
-
         <!-- Jakarta Servlet JSTL API -->
         <dependency>
             <groupId>jakarta.servlet.jsp.jstl</groupId>
@@ -47,12 +50,37 @@
             <version>${jstl.version}</version>
             <scope>compile</scope>
         </dependency>
-
         <!-- Jakarta JSTL Implementation -->
         <dependency>
             <groupId>org.glassfish.web</groupId>
             <artifactId>jakarta.servlet.jsp.jstl</artifactId>
             <version>${glassfish.version}</version>
+        </dependency>
+
+        <!-- DB -->
+        <!-- Spring ORM -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-orm</artifactId>
+            <version>${spring-orm.version}</version>
+        </dependency>
+        <!-- Postgres -->
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgres.version}</version>
+        </dependency>
+        <!-- Hibernate -->
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
+        </dependency>
+        <!-- Javax persistence -->
+        <dependency>
+            <groupId>jakarta.persistence</groupId>
+            <artifactId>jakarta.persistence-api</artifactId>
+            <version>${persistence-api.version}</version>
         </dependency>
     </dependencies>
 

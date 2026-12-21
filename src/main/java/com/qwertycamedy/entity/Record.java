@@ -1,22 +1,33 @@
 package com.qwertycamedy.entity;
 
-public class Record {
-    private static int counterSequence = 0;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
-    private final int id;
-    private final String title;
+@Entity
+@Table(name = "records")
+public class Record {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
+    private int id;
+
+    @Column(name = "title", nullable = false, length = 100)
+    private String title;
+
+    @Column(name = "status", nullable = false)
     private ERecordStatus status;
 
-    public Record(String title) {
-        this.id = counterSequence++;
-        this.title = title;
-        this.status = ERecordStatus.ACTIVE;
+    public Record() {
+
     }
 
-    public Record(String title, ERecordStatus status) {
-        this.id = counterSequence++;
+    public Record(String title) {
         this.title = title;
-        this.status = status;
+        this.status = ERecordStatus.ACTIVE;
     }
 
     public int getId() {
@@ -29,6 +40,14 @@ public class Record {
 
     public ERecordStatus getStatus() {
         return status;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
     }
 
     public void setStatus(ERecordStatus status) {
