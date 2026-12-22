@@ -26,6 +26,7 @@
         <postgres.version>42.7.14</postgres.version>
         <hibernate.version>7.4.16.Final</hibernate.version>
         <persistence-api.version>3.2.0</persistence-api.version>
+        <dbcp.version>2.14.0</dbcp.version>
     </properties>
 
     <dependencies>
@@ -81,6 +82,12 @@
             <groupId>jakarta.persistence</groupId>
             <artifactId>jakarta.persistence-api</artifactId>
             <version>${persistence-api.version}</version>
+        </dependency>
+        <!-- Apache DBCP2 -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-dbcp2</artifactId>
+            <version>${dbcp.version}</version>
         </dependency>
     </dependencies>
 

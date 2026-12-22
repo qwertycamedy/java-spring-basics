@@ -6,6 +6,7 @@ import java.util.stream.Collectors;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.qwertycamedy.dao.RecordDao;
 import com.qwertycamedy.entity.ERecordStatus;
@@ -13,6 +14,7 @@ import com.qwertycamedy.entity.Record;
 import com.qwertycamedy.entity.dto.RecordsContainerDto;
 
 @Service
+@Transactional
 public class RecordService {
     private final RecordDao recordDao;
 
@@ -21,6 +23,7 @@ public class RecordService {
         this.recordDao = recordDao;
     }
 
+    @Transactional(readOnly = true)
     public RecordsContainerDto findAllRecords(String filterMode) {
         List<Record> records = recordDao.findAllRecords();
         int numberOfDone = (int) records.stream()
@@ -37,7 +40,7 @@ public class RecordService {
         String filterModeInUpperCase = filterMode.toUpperCase();
         List<String> allowedFilterModes = Arrays.stream(ERecordStatus.values())
                 .map(Enum::name)
-                .collect(Collectors.toList());
+                .toList();
 
         if (allowedFilterModes.contains(filterModeInUpperCase)) {
             List<Record> filteredRecords = records.stream()
